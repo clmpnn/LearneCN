@@ -1,83 +1,64 @@
 <div align="center">
 
-# 🇨🇳 LearneCN
+# 🀄 LearneCN
 
-### *A free Mandarin study app — hanzi, pinyin, and HSK 1–6, all in one page.*
+### A free, browser-based Mandarin study companion
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-clmpnn.github.io-e74c3c?style=for-the-badge&logo=googlechrome&logoColor=white)](https://clmpnn.github.io/LearneCN/html/index.html)
-[![Made with JavaScript](https://img.shields.io/badge/Made%20with-JavaScript-f7df1e?style=for-the-badge&logo=javascript&logoColor=black)](https://github.com/clmpnn/LearneCN)
-[![License](https://img.shields.io/badge/License-MIT-blue?style=for-the-badge)](LICENSE)
-[![GitHub Pages](https://img.shields.io/badge/Hosted%20on-GitHub%20Pages-181717?style=for-the-badge&logo=github)](https://pages.github.com/)
+**Hanzi stroke-order practice · HSK 1–6 quizzes · Pinyin & Zhuyin charts · Built-in dictionary**
 
-<img width="720" alt="LearneCN banner" src="https://via.placeholder.com/720x260/2c1a1a/e74c3c?text=LearneCN+%E2%80%94+中文">
+[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge&logo=googlechrome&logoColor=white)](https://clmpnn.github.io/LearneCN)
+[![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?style=for-the-badge&logo=github)](https://pages.github.com/)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+
+[**🌐 Try LearneCN →**](https://clmpnn.github.io/LearneCN)
 
 </div>
 
 ---
 
-## ✨ What is LearneCN?
+## 📖 What is LearneCN?
 
-**LearneCN** is a lightweight, browser-only Mandarin Chinese study app covering **HSK levels 1 through 6**. It pairs hanzi handwriting practice with pinyin/zhuyin references, spaced-repetition study sessions, and leveled quizzes — all in a static site with zero setup.
+LearneCN is a free Mandarin study app that runs entirely in your browser. It maps out **30 stages** from knowing no Mandarin at all to HSK 6 — each stage named for what you can actually *say* by the end of it, and kept short enough to finish.
 
-## 🧩 Core Features
+## ✨ Features
 
-| Module | What it does |
+- **🧠 Spaced Repetition Study** — reviews are scheduled so you see a word right before you'd forget it, across recognition, production, pinyin, listening, handwriting-from-memory, and grammar patterns
+- **📝 HSK Practice Quizzes** — vocabulary, characters, grammar, reading, and listening for HSK 1 through 6, with missed questions resurfacing sooner. Keyboard shortcuts: press `1`–`4` to answer, `→` for the next question
+- **🈴 Pinyin & Hanzi Charts** — complete pinyin initials, finals, and tone charts with audio, zhuyin shown alongside, plus every HSK character with readings, meanings, and stroke order — tap anything to hear it
+- **📚 Built-in Chinese–English Dictionary**
+- **➕ Add Your Own Content** — create custom HSK questions with spoken listening prompts (read aloud in-browser via speech synthesis, no audio files needed) and images
+
+## 🧭 Learning Path
+
+| Stage Range | What it covers |
 |---|---|
-| 🧠 **Study (Spaced Repetition)** | Reviews recognition, production, pinyin, listening, handwriting-from-memory, and grammar patterns — scheduled to resurface a word right when you're about to forget it |
-| 📝 **Practice Quizzes** | HSK 1–6 vocabulary, characters, grammar, reading, and listening questions, with missed items resurfacing sooner |
-| 🀄 **Pinyin & Hanzi Reference** | Complete pinyin initials, finals, and tone charts with audio, zhuyin alongside, plus every HSK character with readings, meanings, and stroke order |
-| ✍️ **Stroke-Order Practice** | Hand-trace hanzi with numbered stroke order |
-| ➕ **Add Content** | Contribute your own HSK practice questions, including spoken listening prompts and images |
+| 1 – 10 | No Mandarin → basic conversation |
+| 11 – 20 | HSK 1–3 vocabulary, grammar, and characters |
+| 21 – 30 | HSK 4–6, toward full fluency |
 
 ## 🚀 Getting Started
 
 ```bash
 git clone [https://github.com/clmpnn/LearneCN.git](https://github.com/clmpnn/LearneCN.git)
 cd LearneCN
+# Windows:
+./serve.ps1
+# or any static server:
+python -m http.server 8000
 ```
 
-Open `html/index.html` directly in a browser — no build tools, no dependencies.
+To publish your own fork: push to a repo, enable **Settings → Pages → Deploy from `main`, folder `/`**, and it'll be live at `https://<you>.github.io/LearneCN/`.
 
-**Or use the hosted version:** [clmpnn.github.io/LearneCN](https://clmpnn.github.io/LearneCN/html/index.html)
+## 🌍 Live Site
 
-### Deploying your own copy
-Push to a repository named LearneCN, then enable GitHub Pages
-(Settings → Pages → Deploy from branch: main, folder: /).
-Your site will be live at https://<your-username>.github.io/LearneCN/
-
-text
-
-## 🗂️ Project Structure
-LearneCN/
-├── html/
-│ ├── index.html # Landing page
-│ ├── study.html # Spaced-repetition study sessions
-│ ├── practice.html # HSK 1–6 quizzes
-│ ├── characters.html # Pinyin, zhuyin & hanzi reference
-│ └── add.html # Add custom content
-├── css/
-└── js/
-
-## 🛠️ Tech Stack
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
-
-Pure client-side HTML/CSS/JavaScript, deployed via GitHub Pages.
-
-## 🤝 Contributing
-
-Add HSK vocabulary, fix a stroke-order diagram, or contribute audio via the **Add Content** page, or open a pull request directly.
+👉 **[clmpnn.github.io/LearneCN](https://clmpnn.github.io/LearneCN)**
 
 ## 📄 License
 
-Released under the [MIT License](LICENSE).
+Released under the MIT License.
 
 ---
 
 <div align="center">
-
-*Part of the "Learne" series — sibling apps: <a href="https://github.com/clmpnn/LearneJP">LearneJP</a> · LearneKR*
-
+Made with ❤️ for anyone learning Mandarin, one character at a time.
 </div>
