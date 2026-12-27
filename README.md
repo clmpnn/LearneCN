@@ -8,7 +8,7 @@
 
 [![Live Demo](https://img.shields.io/badge/demo-live-brightgreen?style=for-the-badge&logo=googlechrome&logoColor=white)](https://clmpnn.github.io/LearneCN)
 [![GitHub Pages](https://img.shields.io/badge/hosted%20on-GitHub%20Pages-222?style=for-the-badge&logo=github)](https://pages.github.com/)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=for-the-badge)](LICENSE)
 
 [**🌐 Try LearneCN →**](https://clmpnn.github.io/LearneCN)
 
@@ -39,7 +39,7 @@ LearneCN is a free Mandarin study app that runs entirely in your browser. It map
 ## 🚀 Getting Started
 
 ```bash
-git clone [https://github.com/clmpnn/LearneCN.git](https://github.com/clmpnn/LearneCN.git)
+git clone https://github.com/clmpnn/LearneCN.git
 cd LearneCN
 # Windows:
 ./serve.ps1
@@ -55,7 +55,9 @@ To publish your own fork: push to a repo, enable **Settings → Pages → Deploy
 
 ## 📄 License
 
-Released under the MIT License.
+The code is GPL-3.0-or-later, see [LICENSE](LICENSE). The dictionary and
+character data keep their own licenses, see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ---
 
