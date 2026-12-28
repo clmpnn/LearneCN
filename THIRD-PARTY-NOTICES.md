@@ -14,7 +14,7 @@ this file and the attribution links in the page footers.
 
 ### CC-CEDICT — `data/cedict.json`
 
-Chinese–English dictionary, 121,100 entries.
+Chinese–English dictionary, 120,594 entries.
 
 - Source: <https://cc-cedict.org/>
 - Licence: **Creative Commons Attribution-ShareAlike 4.0 International**
@@ -31,7 +31,7 @@ rather than absorbing it, which is the simpler and more portable arrangement.
 
 ### Make Me a Hanzi — `data/hanzi.json`
 
-Character data for 9,534 hanzi: pinyin, meaning, radical, decomposition,
+Character data for 9,526 hanzi: pinyin, meaning, radical, decomposition,
 etymology, stroke count.
 
 - Source: <https://github.com/skishore/makemeahanzi>

@@ -11,7 +11,8 @@
 #   4. internal links resolve, case-sensitively — GitHub Pages is case-sensitive
 #      even when your laptop is not, which is the classic Pages-only 404
 #   5. root-absolute links carry the /LearneCN/ project-page prefix
-#   6. PowerShell scripts are plain ASCII       — Windows PowerShell 5.1 reads any
+#   6. the numbers on the home page are the numbers in the data
+#   7. PowerShell scripts are plain ASCII       — Windows PowerShell 5.1 reads any
 #      other character as something else, and may not run the script at all
 #
 # Usage:
@@ -389,7 +390,38 @@ def _case_exact(path: Path) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# 6. PowerShell scripts
+# 6. The numbers on the home page
+# ---------------------------------------------------------------------------
+
+def check_home_numbers() -> None:
+    """The home page promises numbers, so they have to match the data.
+
+    It said 121,100 dictionary entries long after there were 120,594.
+    """
+    data = ROOT / "data"
+    index = load_json(data / "questions" / "index.json") or {}
+    real = {
+        "characters with stroke order": len(load_json(data / "hanzi.json") or []),
+        "dictionary entries": len(load_json(data / "cedict.json") or []),
+        "HSK 1–6 words": len(load_json(data / "hsk.json") or []),
+        "grammar points": len((load_json(data / "learn" / "grammar.json") or {})
+                              .get("points", [])),
+        "practice questions": sum(section["count"] for level in index.values()
+                                  for section in level.values()),
+        "tone sets": len((load_json(data / "learn" / "tones.json") or {})
+                         .get("sets", [])),
+    }
+    page = (ROOT / "html" / "index.html").read_text(encoding="utf-8")
+    for name, count in real.items():
+        shown = re.search(rf"<b>([\d,]+)</b><span>{re.escape(name)}", page)
+        if not shown:
+            err(f"html/index.html: the number of {name} is missing")
+        elif int(shown.group(1).replace(",", "")) != count:
+            err(f"html/index.html says {shown.group(1)} {name}, but the data has {count:,}")
+
+
+# ---------------------------------------------------------------------------
+# 7. PowerShell scripts
 # ---------------------------------------------------------------------------
 
 def check_powershell() -> None:
@@ -434,6 +466,8 @@ def main() -> int:
     check_links()
     check_data_links()
     check_powershell()
+    if not args.quick:
+        check_home_numbers()
 
     for w in warnings:
         print(f"  warning  {w}")

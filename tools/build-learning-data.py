@@ -481,7 +481,7 @@ def tone_sets(hanzi, hsk):
     easy to practise once the sets are laid out.
 
     Only characters that actually turn up in HSK 1-6 are eligible. Drawing from
-    all 9,534 means the tone for a syllable is often carried by something like
+    all 9,526 means the tone for a syllable is often carried by something like
     殍 ("to starve to death") — a contrast nobody will ever need to hear, sat
     next to two words they use daily.
     """
