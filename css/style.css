@@ -85,7 +85,7 @@
     --card:       #201e1a;
     --ink:        #efe8da;
     --ink-2:      #bdb4a2;
-    --muted:      #8f8674;
+    --muted:      #918876;
     --cinnabar:   #e0604c;
     --cinnabar-d: #f08a76;
     --cinnabar-t: #2c1a15;
@@ -203,8 +203,7 @@ h1, h2, h3 {
   letter-spacing: -.012em; line-height: 1.16;
 }
 h1 { font-size: clamp(2.1rem, 5.2vw, 3.3rem); margin: 0 0 .34em; }
-h2 { font-size: 1.62rem; margin: 0; }
-h3 { font-size: 1.08rem; margin: 0 0 .4em; }
+h2, h3 { font-size: 1.08rem; margin: 0 0 .4em; }
 
 /* bilingual heading — the Chinese name is the real name, English is the gloss */
 .sec-head {
@@ -216,7 +215,7 @@ h3 { font-size: 1.08rem; margin: 0 0 .4em; }
   font-family: var(--hanzi); font-size: 1.5rem; font-weight: 600;
   letter-spacing: .06em; line-height: 1.2; color: var(--ink);
 }
-.sec-head h2 { color: var(--ink-2); font-weight: 400; font-size: 1.18rem; }
+.sec-head h1, .sec-head h2 { color: var(--ink-2); font-weight: 400; font-size: 1.18rem; margin: 0; }
 
 .eyebrow {
   font: 500 .7rem/1 var(--mono); letter-spacing: .18em; text-transform: uppercase;
@@ -248,6 +247,7 @@ section.panel {
   border: 1px solid var(--rule); background: var(--card); color: var(--ink);
   transition: border-color .14s, color .14s, background .14s;
 }
+a.btn { text-decoration: none; }
 .btn:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
 .btn.primary {
   background: var(--cinnabar); border-color: var(--cinnabar); color: var(--on-cinnabar);
@@ -264,7 +264,7 @@ section.panel {
   transition: border-color .14s, color .14s, background .14s;
 }
 .chip:hover { border-color: var(--celadon); color: var(--celadon-d); }
-.chip[aria-pressed="true"] {
+.chip[aria-pressed="true"], .chip[aria-selected="true"] {
   background: var(--celadon); border-color: var(--celadon); color: var(--on-celadon);
 }
 .chip.level[aria-pressed="true"] {

@@ -140,7 +140,7 @@
       const head = el('div', { class: 'stage-head' },
         el('span', { class: 'stage-mark', lang: 'zh', 'aria-hidden': 'true' }, s.cn),
         el('div', { class: 'stage-title' },
-          el('h3', {}, s.title),
+          el('h2', {}, s.title),
           el('p', { class: 'stage-goal' }, s.goal)),
         r.ids.length
           ? el('span', { class: 'stage-count' }, `${r.done}/${r.ids.length}`,

@@ -54,8 +54,10 @@ const AA_LARGE = 3;
 const GROUNDS = ['paper', 'paper-deep', 'card'];
 const PAIRS = [
   ['ink',         GROUNDS, AA,       'body text'],
+  ['ink',         ['celadon-t'], AA, 'grammar points on the path'],
   ['ink-2',       GROUNDS, AA,       'secondary text, nav links'],
   ['muted',       GROUNDS, AA,       'hints, labels, captions, empty states'],
+  ['muted',       ['celadon-t'], AA, 'grammar points of the stages still ahead'],
   ['cinnabar',    GROUNDS, AA_LARGE, 'headline numerals and marks, all large'],
   ['gamboge-ink', GROUNDS, AA,       'eyebrows and tone labels'],
   /* The boundary of a form field: an empty input has no text of its own, so

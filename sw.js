@@ -35,7 +35,7 @@
    all of it; caching a level the moment it is opened costs a few megabytes
    and covers the case that matters. */
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `learnecn-shell-${VERSION}`;
 const STUDY = 'learnecn-study';
 const STROKES = 'learnecn-strokes';

@@ -112,8 +112,8 @@
     facts.innerHTML = '';
 
     if (!c) {
-      facts.append(el('p', { class: 'hint' },
-        'No character notes for this one — the stroke order still works.'));
+      facts.append(el('div', {}, el('dt', { class: 'sr-only' }, 'Notes'), el('dd', { class: 'hint' },
+        'No character notes for this one — the stroke order still works.')));
       return;
     }
 
@@ -131,7 +131,8 @@
     }
     if (c.h) {
       const safe = c.h.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
-      facts.append(el('p', { class: 'etym', html: safe.replace(/([\u3400-\u9fff])/g, '<b>$1</b>') }));
+      facts.append(el('div', {}, el('dt', { class: 'sr-only' }, 'Origin'),
+        el('dd', { class: 'etym', html: safe.replace(/([\u3400-\u9fff])/g, '<b>$1</b>') })));
     }
   }
 
@@ -245,14 +246,12 @@
 
   $('#btnOutline').addEventListener('click', e => {
     showOutline = !showOutline;
-    e.target.setAttribute('aria-pressed', String(showOutline));
     e.target.textContent = showOutline ? 'Outline on' : 'Outline off';
     if (writer) showOutline ? writer.showOutline() : writer.hideOutline();
   });
 
   $('#btnNumbers').addEventListener('click', e => {
     showNumbers = !showNumbers;
-    e.target.setAttribute('aria-pressed', String(showNumbers));
     e.target.textContent = showNumbers ? 'Numbers on' : 'Numbers off';
     drawNumbers();
   });

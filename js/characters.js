@@ -33,7 +33,6 @@
     $$('#tabs .chip').forEach(b => {
       const on = b.dataset.tab === name;
       b.setAttribute('aria-selected', String(on));
-      b.setAttribute('aria-pressed', String(on));
     });
     for (const [k, p] of Object.entries(panels)) p.hidden = k !== name;
     if (name === 'hanzi') buildHanzi();
@@ -196,7 +195,8 @@
     rows.forEach(([k, v]) => facts.append(el('div', { class: 'fact' }, el('dt', {}, k), el('dd', {}, v))));
     if (c.h) {
       const safe = c.h.replace(/[&<>]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[ch]));
-      facts.append(el('p', { class: 'etym', html: safe.replace(/([\u3400-\u9fff])/g, '<b>$1</b>') }));
+      facts.append(el('div', {}, el('dt', { class: 'sr-only' }, 'Origin'),
+        el('dd', { class: 'etym', html: safe.replace(/([\u3400-\u9fff])/g, '<b>$1</b>') })));
     }
 
     $('#modalTrace').href = `writing.html?c=${encodeURIComponent(c.c)}`;
