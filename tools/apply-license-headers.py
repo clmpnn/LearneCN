@@ -26,7 +26,7 @@ PROJECT = "LearneCN"
 URL = "https://github.com/clmpnn/LearneCN"
 
 SKIP_DIRS = {"vendor", "node_modules", ".git", "data", ".github"}
-SKIP_FILES = {"LICENSE", "THIRD-PARTY-NOTICES.md", "head-snippet.html"}
+SKIP_FILES = {"LICENSE", "THIRD-PARTY-NOTICES.md"}
 
 EXTENSIONS = {".html", ".css", ".js", ".ps1"}
 
