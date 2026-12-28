@@ -1,4 +1,4 @@
-# LearneCN — https://github.com/clmpnn/LearneCN
+# LearneCN: https://github.com/clmpnn/LearneCN
 # Copyright (C) 2026 clmpnn
 #
 # This program is free software: you can redistribute it and/or modify it under
@@ -15,26 +15,30 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 <#
-  LearneCN — a static file server with no dependencies.
+  LearneCN: a small web server that needs nothing but Windows.
 
   Run it from the repo root (the folder containing html\, css\, js\ and data\):
 
       cd C:\path\to\LearneCN
       powershell -ExecutionPolicy Bypass -File .\serve.ps1
 
-  Then open http://localhost:8000 — Ctrl+C stops it.
+  Then open http://localhost:8000. Ctrl+C stops it.
+
+  Keep this file plain ASCII. Windows PowerShell 5.1 reads any other character as
+  something else, and one long dash inside a text was enough to break the script.
 #>
 
 param([int]$Port = 8000)
 
-$root = (Get-Location).Path
+$root = [System.IO.Path]::GetFullPath((Get-Location).Path)
+$inside = $root.TrimEnd('\', '/') + [System.IO.Path]::DirectorySeparatorChar
 
 # The pages load ../css, ../js and ../data, so the server root has to be the
 # repo root. Serving from html\ makes every asset 404.
-if (-not (Test-Path (Join-Path $root 'html\index.html'))) {
+if (-not (Test-Path (Join-Path $root 'html/index.html'))) {
     Write-Host ""
     Write-Host "  Wrong folder." -ForegroundColor Red
-    Write-Host "  Run this from the repo root — the one containing html\, css\, js\ and data\."
+    Write-Host "  Run this from the repo root, the one containing html\, css\, js\ and data\."
     Write-Host "  You are in: $root"
     Write-Host ""
     exit 1
@@ -56,6 +60,34 @@ $mime = @{
     '.woff2' = 'font/woff2'
 }
 
+function Send-File($context) {
+    $response = $context.Response
+    $asked = [Uri]::UnescapeDataString($context.Request.Url.AbsolutePath).TrimStart('/')
+    if ($asked -eq '') { $asked = 'index.html' }
+
+    # GetFullPath resolves every "..", so a request for a file outside this folder
+    # does not start with the folder's own path, and gets a 404.
+    $path = [System.IO.Path]::GetFullPath([System.IO.Path]::Combine($root, $asked))
+    if (Test-Path -LiteralPath $path -PathType Container) { $path = Join-Path $path 'index.html' }
+    $found = $path.StartsWith($inside, [StringComparison]::Ordinal) -and
+        (Test-Path -LiteralPath $path -PathType Leaf)
+
+    if ($found) {
+        $bytes = [System.IO.File]::ReadAllBytes($path)
+        $type = $mime[[System.IO.Path]::GetExtension($path).ToLower()]
+        $response.ContentType = if ($type) { $type } else { 'application/octet-stream' }
+        $response.ContentLength64 = $bytes.Length
+        if ($context.Request.HttpMethod -ne 'HEAD') {
+            $response.OutputStream.Write($bytes, 0, $bytes.Length)
+        }
+        Write-Host ("  200  /" + $asked)
+    } else {
+        $response.StatusCode = 404
+        Write-Host ("  404  /" + $asked) -ForegroundColor DarkGray
+    }
+    $response.Close()
+}
+
 $listener = New-Object System.Net.HttpListener
 $listener.Prefixes.Add("http://localhost:$Port/")
 
@@ -63,7 +95,7 @@ try {
     $listener.Start()
 } catch {
     Write-Host ""
-    Write-Host "  Could not open port $Port — something else is probably using it." -ForegroundColor Red
+    Write-Host "  Could not open port $Port. Something else is probably using it." -ForegroundColor Red
     Write-Host "  Try another one:  .\serve.ps1 -Port 8080"
     Write-Host ""
     exit 1
@@ -77,25 +109,18 @@ Write-Host ""
 
 try {
     while ($listener.IsListening) {
-        $context = $listener.GetContext()
-        $rel = [Uri]::UnescapeDataString($context.Request.Url.AbsolutePath).TrimStart('/')
-        if ($rel -eq '') { $rel = 'index.html' }
+        # Wait in short steps. Ctrl+C has no effect during one long wait.
+        $next = $listener.GetContextAsync()
+        while (-not $next.Wait(200)) { }
 
-        $path = Join-Path $root ($rel -replace '/', '\')
-        if (Test-Path $path -PathType Container) { $path = Join-Path $path 'index.html' }
-
-        if (Test-Path $path -PathType Leaf) {
-            $bytes = [System.IO.File]::ReadAllBytes($path)
-            $ext = [System.IO.Path]::GetExtension($path).ToLower()
-            $context.Response.ContentType = if ($mime[$ext]) { $mime[$ext] } else { 'application/octet-stream' }
-            $context.Response.ContentLength64 = $bytes.Length
-            $context.Response.OutputStream.Write($bytes, 0, $bytes.Length)
-            Write-Host ("  200  /" + $rel)
-        } else {
-            $context.Response.StatusCode = 404
-            Write-Host ("  404  /" + $rel) -ForegroundColor DarkGray
+        # A browser cancels a download when you reload the page or close the tab.
+        # That is one failed answer, and no reason to stop the server.
+        try {
+            Send-File $next.Result
+        } catch {
+            Write-Host ("  ---  " + $next.Result.Request.Url.AbsolutePath + "  not sent") -ForegroundColor DarkGray
+            $next.Result.Response.Abort()
         }
-        $context.Response.Close()
     }
 } finally {
     $listener.Stop()

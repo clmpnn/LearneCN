@@ -11,6 +11,8 @@
 #   4. internal links resolve, case-sensitively — GitHub Pages is case-sensitive
 #      even when your laptop is not, which is the classic Pages-only 404
 #   5. root-absolute links carry the /LearneCN/ project-page prefix
+#   6. PowerShell scripts are plain ASCII       — Windows PowerShell 5.1 reads any
+#      other character as something else, and may not run the script at all
 #
 # Usage:
 #   python3 tools/validate.py            # everything
@@ -387,6 +389,19 @@ def _case_exact(path: Path) -> bool:
 
 
 # ---------------------------------------------------------------------------
+# 6. PowerShell scripts
+# ---------------------------------------------------------------------------
+
+def check_powershell() -> None:
+    for path in sorted(ROOT.rglob("*.ps1")):
+        lines = path.read_bytes().split(b"\n")
+        for number, line in enumerate(lines, start=1):
+            if not line.isascii():
+                err(f"{rel(path)}, line {number}: has a character that is not ASCII. "
+                    f"Windows PowerShell 5.1 would read it as something else")
+
+
+# ---------------------------------------------------------------------------
 # Other JSON in the repo
 # ---------------------------------------------------------------------------
 
@@ -418,6 +433,7 @@ def main() -> int:
     check_questions(args.quick)
     check_links()
     check_data_links()
+    check_powershell()
 
     for w in warnings:
         print(f"  warning  {w}")

@@ -61,7 +61,9 @@ def block(ext: str) -> str:
             (" * " + line).rstrip() for line in NOTICE.splitlines()
         ) + "\n */\n"
     if ext == ".ps1":
-        return "\n".join(("# " + line).rstrip() for line in NOTICE.splitlines()) + "\n"
+        # Windows PowerShell 5.1 needs plain ASCII, so the long dash becomes a colon.
+        notice = NOTICE.replace(" — ", ": ")
+        return "\n".join(("# " + line).rstrip() for line in notice.splitlines()) + "\n"
     raise ValueError(ext)
 
 

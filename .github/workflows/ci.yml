@@ -90,6 +90,18 @@ jobs:
       - name: Check every colour in the palette can actually be read
         run: node tools/test-contrast.js
 
+  server:
+    name: Test the small web server
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Ask it for pages, for private files, and cancel some downloads
+        shell: pwsh
+        run: ./tools/test-serve.ps1
+
   size:
     name: Watch the Pages size budget
     runs-on: ubuntu-latest
